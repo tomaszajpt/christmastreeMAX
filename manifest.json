@@ -1,0 +1,26 @@
+{
+    "manifest_version": 2.0,
+    "id": "christmastreemax",
+    "type": "widget",
+    "name": "christmastreeMAX",
+    "namespace": "ChristmastreeMAX",
+    "version": "2.1",
+    "author": "Tomáš Zajpt",
+    "description": "Christmas tree — every active problem lights up a bauble, a Disaster lights up the initMAX logo on top.",
+    "actions": {
+        "widget.christmastreemax.view": {
+            "class": "WidgetView"
+        }
+    },
+    "widget": {
+        "use_time_selector": false,
+        "refresh_rate": 30,
+        "size": {
+            "width": 18,
+            "height": 8
+        }
+    },
+    "assets": {
+        "css": ["widget.css"]
+    }
+}

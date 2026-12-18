@@ -1,0 +1,170 @@
+/* Module CSS is injected globally on dashboard pages once the module is enabled,
+   so every selector and keyframes name carries the "christmastreemax" prefix. */
+
+.christmastreemax-widget {
+	width: 100%;
+	height: 100%;
+	overflow: hidden;
+	/* The colour the picture fades into at its edges, so the bands beside it are seamless. */
+	background: #0a0f1d;
+}
+
+/* The picture and the drawing share the aspect ratio and both are fitted centred ("contain" and
+   preserveAspectRatio="xMidYMid meet"), so the drawing lands exactly on the picture at any widget size. */
+.christmastreemax-widget svg {
+	display: block;
+	width: 100%;
+	height: 100%;
+	background: url("../img/tree.webp") center / contain no-repeat;
+}
+
+.christmastreemax-widget text {
+	font-family: inherit;
+}
+
+/* Glow of a lit bauble on the needles around it. */
+.christmastreemax-widget .halo {
+	pointer-events: none;
+	mix-blend-mode: screen;
+	animation: christmastreemax-twinkle 2.8s ease-in-out infinite alternate;
+}
+
+.christmastreemax-widget .reflection {
+	pointer-events: none;
+	mix-blend-mode: screen;
+}
+
+/* Only opacity is animated, which the browser can do without repainting the glow. */
+@keyframes christmastreemax-twinkle {
+	from {
+		opacity: 0.55;
+	}
+	to {
+		opacity: 1;
+	}
+}
+
+/* initMAX logo as a neon tube. */
+.christmastreemax-widget .logo-tube {
+	fill: none;
+	stroke-width: 15;
+	stroke-linejoin: round;
+}
+
+.christmastreemax-widget .logo-off {
+	stroke: rgba(134, 150, 214, 0.2);
+}
+
+.christmastreemax-widget .logo-core {
+	fill: none;
+	stroke: rgba(226, 232, 255, 0.75);
+	stroke-width: 4;
+	stroke-linejoin: round;
+}
+
+.christmastreemax-widget .logo-glow {
+	filter: blur(11px);
+	animation: christmastreemax-glow 1.3s ease-in-out infinite alternate;
+}
+
+.christmastreemax-widget .logo-spill {
+	fill: #4a5cf5;
+	opacity: 0.16;
+	filter: blur(34px);
+	mix-blend-mode: screen;
+}
+
+@keyframes christmastreemax-glow {
+	from {
+		opacity: 0.45;
+	}
+	to {
+		opacity: 1;
+	}
+}
+
+.christmastreemax-widget .ornament {
+	cursor: pointer;
+	outline: none;
+}
+
+.christmastreemax-widget .ornament-body {
+	fill: currentColor;
+}
+
+.christmastreemax-widget .ornament-ball {
+	transform-box: fill-box;
+	transform-origin: 50% 50%;
+	transition: transform 0.15s ease-out;
+}
+
+/* Focus indicator instead of the default outline, which browsers draw inconsistently inside SVG. */
+.christmastreemax-widget .ornament-ring {
+	fill: none;
+	stroke: #ffffff;
+	stroke-width: 4;
+	opacity: 0;
+	pointer-events: none;
+}
+
+.christmastreemax-widget .ornament-caption {
+	opacity: 0;
+	pointer-events: none;
+	transition: opacity 0.15s ease-out;
+}
+
+.christmastreemax-widget .ornament-caption rect {
+	fill: rgba(7, 11, 23, 0.9);
+	stroke: rgba(255, 255, 255, 0.18);
+	stroke-width: 2;
+}
+
+.christmastreemax-widget .ornament-caption text {
+	fill: #eef1fa;
+	font-size: 34px;
+}
+
+.christmastreemax-widget .ornament:hover .ornament-ball,
+.christmastreemax-widget .ornament:focus-visible .ornament-ball {
+	transform: scale(1.14);
+}
+
+.christmastreemax-widget .ornament:hover .ornament-caption,
+.christmastreemax-widget .ornament:focus-visible .ornament-caption,
+.christmastreemax-widget .ornament:focus-visible .ornament-ring {
+	opacity: 1;
+}
+
+.christmastreemax-widget .gift-shadow {
+	fill: #000000;
+	opacity: 0.45;
+}
+
+.christmastreemax-widget .counter,
+.christmastreemax-widget .overflow {
+	fill: #c9d2ea;
+	font-size: 36px;
+}
+
+.christmastreemax-widget .overflow {
+	font-size: 44px;
+	font-weight: bold;
+}
+
+/* "Animation" switched off in the widget configuration. */
+.christmastreemax-static .halo,
+.christmastreemax-static .logo-glow {
+	animation: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+	.christmastreemax-widget .halo,
+	.christmastreemax-widget .logo-glow {
+		animation: none;
+	}
+
+	.christmastreemax-widget .ornament-ball,
+	.christmastreemax-widget .ornament-caption {
+		transition: none;
+	}
+}
